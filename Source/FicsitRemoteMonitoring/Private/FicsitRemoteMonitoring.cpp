@@ -24,6 +24,7 @@
 #include "Endpoints/Travel/Vehicles.h"
 #include "Endpoints/World/Communication.h"
 #include "Endpoints/World/EventsLibrary.h"
+#include "Endpoints/World/FactoryIntel.h"
 #include "Endpoints/World/Inventory.h"
 #include "Endpoints/World/PlayerLibrary.h"
 #include "Endpoints/World/Research.h"
@@ -724,6 +725,7 @@ void AFicsitRemoteMonitoring::HandleApiRequest(UObject* World, uWS::HttpResponse
 void AFicsitRemoteMonitoring::InitAPIRegistry()
 {
 	//Registering Endpoints: API Name, bRequireGameThread, FunctionPtr
+	RegisterEndpoint(FAPIEndpoint("GET", "getFactoryIntel", &UFactoryIntel::getFactoryIntel).RequiresGameThread().UseFirstObject());
 	RegisterEndpoint(FAPIEndpoint("GET", "getAssembler", &UFactoryLibrary::getAssembler));
 	RegisterEndpoint(FAPIEndpoint("GET", "getBelts", &ULogistics::getBelts));
 	RegisterEndpoint(FAPIEndpoint("GET", "getLifts", &ULogistics::getLifts));
